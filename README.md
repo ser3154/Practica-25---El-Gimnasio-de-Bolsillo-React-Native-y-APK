@@ -1,3 +1,21 @@
+-- Respuestas
+
+1. ¿En qué se diferencia una app de React Native de una página web dentro de una app?**
+Una web dentro de una app es HTML y CSS dibujados por un navegador embebido (WebView). En React Native el código de React corre en un motor de JavaScript (Hermes) y cada `<View>`, `<Text>` o `<Image>` se convierte en una vista nativa de Android, la misma que usaría una app hecha en Kotlin. Además puede usar módulos nativos como el GPS y la vibración.
+
+2. ¿Qué archivos de React se reusaron sin cambios y por qué se pudo?**
+`tipos.ts`, `servicios/gimnasio.ts` y `hooks/useClases.ts`. Se pudo porque no dibujan pantalla: son lógica de React y TypeScript (estado, hooks, peticiones con axios) que no depende de HTML ni de componentes visuales. Solo `api.ts` cambió, para leer la URL desde `EXPO_PUBLIC_API_URL`.
+
+3. ¿Por qué en el celular no sirve http://localhost:3000?**
+Porque en el celular `localhost` es el propio celular, no la computadora donde corre el backend. Hay que usar la IP de la computadora en la misma red Wi-Fi.
+
+4. ¿Qué agregó expo prebuild al AndroidManifest.xml y de dónde lo sacó?**
+Agregó los permisos de ubicación (`ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`) desde el plugin `expo-location` de `app.json`, el permiso `VIBRATE` desde `expo-haptics` y `usesCleartextTraffic="true"` desde `expo-build-properties` para poder usar una API `http://`. También usó el `package` `mx.itson.titanes` de `app.json` para generar `MainActivity.kt`.
+
+5. ¿Qué hace la app si se niega el permiso de ubicación y por qué es importante?**
+La app no truena: el encabezado muestra «Sin permiso de ubicación» y el catálogo sigue funcionando. Es importante porque el usuario controla sus datos de ubicación y la app debe seguir siendo útil sin ese permiso.
+
+
 # Práctica 25 — El gimnasio de bolsillo: React Native y el APK
 
 **Para el alumno.** Duración: 1 hora · Sesión 25 · Unidad V
